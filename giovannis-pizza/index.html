@@ -648,11 +648,11 @@ pour(){const W=1164,H=1036,X0=208,Y0=88,w=832,h=860,c=$('#rv'),x=c.getContext('2
  Promise.all(['br_ice','br_map'].map(load)).then(r=>{S=px(r[0],W,H);M=px(r[1],w,h*9);out=new ImageData(W,H);x.drawImage(r[0],0,0);run=flow(x,W,H,0,.30);setTimeout(()=>tch||go(1700),700)});
  return{paint(){lab()},lines:()=>tch?[on.length&&`${L('Flavors','Sabores')}: ${lst(nm())}`,(ex[0]||ex[1])&&`${L('With','Con')}: ${lst(EX.filter((_,i)=>ex[i]).map(low))}`].filter(Boolean):[]}},
 /* pour a different tea into a real cup */
-brew(){const W=1164,H=1036,c=$('#rv'),x=c.getContext('2d');c.width=W;c.height=H;const[oc,ox]=mkc(W,H);let S,M,out,run,k=0,tch=0;
- const make=()=>{const s=S.data,O=out.data,m=M.data,n=W*H*4,V=C.sw[k];O.set(s);if(!V.own){const U=[0,1,2].map(j=>{const a=new Float32Array(256);for(let i=0;i<256;i++)a[i]=Math.pow(V.t[j]/255,i/255*2.4);return a});for(let i=0;i<n;i+=4){const a=m[i+2*n]/255;if(a<.004)continue;const z=m[i],l=m[i+n];for(let j=0;j<3;j++)O[i+j]+=(z*U[j][l]-O[i+j])*a}}ox.putImageData(out,0,0)};
+brew(){const W=1164,H=1036,c=$('#rv'),x=c.getContext('2d');c.width=W;c.height=H;const[oc,ox]=mkc(W,H),[ec,ex]=mkc(W,H);let S,S2,M,out,run,k=0,tch=0;
+ const make=()=>{const O=out.data,m=M.data,n=W*H*4,V=C.sw[k];O.set(V.own?S.data:S2.data);if(!V.own){const U=[0,1,2].map(j=>{const a=new Float32Array(256);for(let i=0;i<256;i++)a[i]=Math.pow(V.t[j]/255,i/255*2.4);return a});for(let i=0;i<n;i+=4){const a=m[i+2*n]/255;if(a<.004)continue;const z=m[i],l=m[i+n];for(let j=0;j<3;j++)O[i+j]+=(z*U[j][l]-O[i+j])*a}}ox.putImageData(out,0,0)};
  const lab=()=>{sw($('#sws'),C.sw,k,'data-c');c.setAttribute('aria-label',L(`A cup of boba: ${low(C.sw[k].n)}, being poured`,`Un vaso de boba: ${low(C.sw[k].n)}, sirviéndose`))};
  $('#sws').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b||!S)return;k=+b.dataset.c;tch=1;make();run(oc,1500);lab();refocus(`[data-c="${k}"]`);up()});
- Promise.all(['bb_cup','bb_map'].map(load)).then(r=>{S=px(r[0],W,H);M=px(r[1],W,H*4);out=new ImageData(W,H);x.drawImage(r[0],0,0);run=flow(x,W,H,0,.42);setTimeout(()=>{if(!tch){k=1;make();run(oc,2000);lab()}},1100)});
+ Promise.all(['bb_cup','bb_map','bb_edge'].map(load)).then(r=>{S=px(r[0],W,H);ex.drawImage(r[0],0,0);ex.drawImage(r[2],0,0);S2=ex.getImageData(0,0,W,H);M=px(r[1],W,H*4);out=new ImageData(W,H);x.drawImage(r[0],0,0);run=flow(x,W,H,0,.42);setTimeout(()=>{if(!tch){k=1;make();run(oc,2000);lab()}},1100)});
  return{paint(){lab()},lines:()=>tch?[`${L('Drink','Bebida')}: ${low(C.sw[k].n)}`]:[]}},
 /* put toppings on a real pizza, whole or by halves */
 pie(){const W=1143,H=1064,c=$('#rv'),x=c.getContext('2d'),[bc,bx]=mkc(W,H),CX=527,CY=546,R=398;c.width=W;c.height=H;const SP=C.sp,NM=C.tn,HF=[['Whole pizza','Toda la pizza'],['Left half','Izquierda'],['Right half','Derecha']],AM=[24,30,22,24,30,44,18];let B,A,th=[],hf=0,st=[],tch=0,id=0;
