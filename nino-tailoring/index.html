@@ -578,4 +578,16 @@ garland(){const W=1080,H=1000,TX=463,TY=502,TW=404,[c,x]=cv2('#rv');c.width=W;c.
  return{paint(){lab();ask()},lines:()=>tch?[`${L('Balloons','Globos')}: ${nm()}`,tx.trim()&&`${L('Name on the backdrop','Nombre en el fondo')}: ${tx.trim()}`].filter(Boolean):[]}}
 });
 
-X=mix(HERO.gown(),HERO.info());paint();}</script></body></html>
+X=mix(HERO.gown(),HERO.info());paint();}</script><!--vc--><script>/* Counts visits and button taps on this preview. No cookies, nothing saved on the visitor's device, no names, no IP address, no location, nothing that was typed. */
+(()=>{const d=document,h=d.documentElement,q=new URLSearchParams(location.search),test=q.has('test'),n=d.createElement('p');n.id='vc';d.querySelector('#fn').after(n);
+const note=()=>{n.textContent=h.lang=='es'?'Esta muestra cuenta las visitas y los toques en los botones. No usa cookies ni guarda nombres, direcciones IP ni nada de lo que usted escriba.':'This preview counts visits and button taps. It uses no cookies and doesn’t store names, IP addresses or anything you type.'};note();new MutationObserver(note).observe(h,{attributes:true,attributeFilter:['lang']});
+if(location.protocol!='https:'||!test&&(navigator.webdriver||q.has('me')||q.has('v')))return;
+const shop=location.pathname.split('/')[1],id='visit-'+crypto.randomUUID(),sent={};
+const send=event=>{if(sent[event])return;sent[event]=1;fetch('https://us.i.posthog.com/i/v0/e/',{method:'POST',keepalive:true,credentials:'omit',referrerPolicy:'no-referrer',headers:{'Content-Type':'application/json'},body:JSON.stringify({api_key:'phc_qKFHA2HFEKC6VVeqU2DjPd7ohj27kt7KsM9YwyvnmGJx',event,distinct_id:id,properties:{shop,screen:innerWidth<760?'phone':'computer',language:h.lang,test,$process_person_profile:false,$geoip_disable:true,$ip:'0.0.0.0'}})}).catch(()=>{})};
+/* a visit counts once the page has been on screen for a moment, so link scanners don't count */
+let s=0;const tick=setInterval(()=>{if(d.visibilityState=='visible'&&++s>=3){clearInterval(tick);send('demo_opened')}},500);
+const tap=e=>{const x=e.target;if(!x.closest)return;const a=x.closest('a'),b=x.closest('button'),u=a?a.getAttribute('href')||'':'';
+if(e.type=='click'){if(b&&b.id=='go1')return send('offer_opened');if(u.includes('paypal.com'))return send('offer_pay_tapped');if(u.startsWith('mailto:'))return send('offer_email_tapped');if(u.startsWith('sms:'))return send('offer_text_tapped');if(b&&b.id=='cp')return send('message_copied');if(b&&b.id=='lg')return send('language_changed')}
+if(x.closest('header,main')&&x.closest('button,input,canvas,[role=button],[role=img],a[href="#book"]')&&!(b&&b.id=='cp'))send('demo_tried')};
+for(const k of['click','pointerup','input'])d.addEventListener(k,tap,{capture:true,passive:true})})();
+</script><!--/vc--></body></html>
