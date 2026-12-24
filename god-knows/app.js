@@ -1,4 +1,4 @@
-import { check, clean, enc, dec } from './words.js';
+import { check, clean, enc, dec } from './words.js?v=6e46b742';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], root = document.documentElement;
 const calm = matchMedia('(prefers-reduced-motion: reduce)'), wide = matchMedia('(min-width:900px),(min-width:640px) and (min-aspect-ratio:3/2)');
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ease = t => t * t * (3 - 2 * t), band = (x, a, b, c, d) => clamp((x - a) / (b - a)) * (1 - clamp((x - c) / (d - c)));
@@ -122,7 +122,7 @@ requestAnimationFrame(frame);
 (async () => {
   try {
     await Promise.all([document.fonts.load('700 60px "Grenze Gotisch"', 'God Knows'), document.fonts.load('800 60px Franklin', 'Turn')]).catch(() => { });
-    const { createScene } = await import('./scene.js'); scene = await createScene($('#gl'), { letter }); if (!scene) throw 0; scene.S.breathe = !calm.matches; if (got) scene.write(got); else if (line.value) typed(); window.__scene = scene;
+    const { createScene } = await import('./scene.js?v=6e46b742'); scene = await createScene($('#gl'), { letter }); if (!scene) throw 0; scene.S.breathe = !calm.matches; if (got) scene.write(got); else if (line.value) typed(); window.__scene = scene;
     layout(performance.now()); scene.render(performance.now()); root.classList.add('live');
     $('#gl').addEventListener('webglcontextlost', e => { e.preventDefault(); still(); });
   } catch (e) { still(e); }
