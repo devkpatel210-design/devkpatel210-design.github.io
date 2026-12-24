@@ -1,7 +1,7 @@
 // The room, the light and the sweatshirt. Plain WebGL 2, no libraries.
 // The shirt was cut from pattern pieces, sewn and draped in a cloth simulation; the light on it was rendered once and stored in pictures.
-import SHIRT from './shirt.js?v=6e46b742';
-import BACK from './back.js?v=6e46b742';
+import SHIRT from './shirt.js?v=bac1e960';
+import BACK from './back.js?v=bac1e960';
 
 const V3 = {
   sub: (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]],
@@ -133,7 +133,7 @@ export async function createScene(canvas, { letter, onReady } = {}) {
   };
   const texture = (src, { mip = true, wrap = gl.CLAMP_TO_EDGE } = {}) => { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); if (src) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, wrap); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, mip ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR); if (mip && src) gl.generateMipmap(gl.TEXTURE_2D); if (an) gl.texParameterf(gl.TEXTURE_2D, an.TEXTURE_MAX_ANISOTROPY_EXT, 8); return t; };
   const an = gl.getExtension('EXT_texture_filter_anisotropic');
-  const img = n => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error(n)); i.src = 'img/' + n + '?v=6e46b742'; });
+  const img = n => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error(n)); i.src = 'img/' + n + '?v=bac1e960'; });
   const [iL, iI, iD, iW, iF, iN] = await Promise.all(['shirt.webp', 'inner.webp', 'detail.webp', 'wall.webp', 'floor.webp', 'window.webp'].map(img));
   const MR = { wrap: gl.MIRRORED_REPEAT }, T = { L: texture(iL), I: texture(iI), D: texture(iD), W: texture(iW, MR), F: texture(iF, MR), N: texture(iN, MR) };
 

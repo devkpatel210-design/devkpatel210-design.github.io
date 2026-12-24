@@ -1,11 +1,11 @@
-import { check, clean, enc, dec } from './words.js?v=6e46b742';
+import { check, clean, enc, dec } from './words.js?v=bac1e960';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], root = document.documentElement;
 const calm = matchMedia('(prefers-reduced-motion: reduce)'), wide = matchMedia('(min-width:900px),(min-width:640px) and (min-aspect-ratio:3/2)');
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ease = t => t * t * (3 - 2 * t), band = (x, a, b, c, d) => clamp((x - a) / (b - a)) * (1 - clamp((x - c) / (d - c)));
 const stage = $('#stage'), wrap = $('#wrap'), story = $('#story'), finish = $('#finish'), panel = $('#panel'), line = $('#line');
 const caps = [...$$('.c0'), $('.c1'), $('.c2'), $('.c3'), $('.c4'), $('.c5')], poster = $('#poster'), world = $('#world');
 const gk = $('#gk'), vb = gk.viewBox.baseVal, letter = { d: gk.firstElementChild.getAttribute('d'), w: vb.width, h: vb.height };
-let hero = 0, scene = null, cur = 0, last = 0, seen = true, view = 'mine', got = '', walking = 0;
+let gone = 0, hero = 0, scene = null, cur = 0, last = 0, seen = true, view = 'mine', got = '', walking = 0;
 
 const online = /^https?:$/.test(location.protocol) && !/claude|anthropic/i.test(location.hostname), base = online ? location.href.split('#')[0] : 'https://godknowsclothingcompany.com/';
 
@@ -65,6 +65,7 @@ function fromLink() { const m = location.hash.match(/^#m-([A-Za-z0-9-]{1,260})$/
 addEventListener('hashchange', fromLink); fromLink();
 
 // ---------- putting it on
+const lid = () => ($('.mark') ? $('.mark').offsetHeight + 34 : 26);   // room kept clear above the shirt on phones
 const H = () => stage.clientHeight, range = () => Math.max(1, story.offsetHeight - H()), END = () => got ? 1 : 1.32;   // 1 is looking down at it, 1.32 is standing behind it
 // scrolls by itself, slowing down wherever there's a line to read: [seconds, how far along]
 const WORN = [[0, 0], [1.5, .17], [3.1, .345], [5.2, .448], [6.6, .59], [8.6, .675], [10.2, .835], [12.6, .912], [13.3, .954]], ROUTE = { theirs: [...WORN, [15.8, 1], [17.2, 1.2]], ours: [...WORN, [15.2, 1.02], [17, 1.215], [20.6, 1.32], [22, 1.52]] };
@@ -79,7 +80,7 @@ function walk() {
 $('#puton').addEventListener('click', walk); $('#puton2').addEventListener('click', walk);
 
 function layout(now) {
-  const h = H(), w = stage.clientWidth, dt = Math.min(80, now - last); last = now;
+  const full = H(), w = stage.clientWidth, dt = Math.min(80, now - last), lost = Math.max(0, Math.round(stage.getBoundingClientRect().bottom - innerHeight)), h = full - (lost < full * .5 ? lost : 0); last = now; if (lost !== gone) { gone = lost; root.style.setProperty('--now', h < full ? lost + 'px' : '0px'); }
   const p = clamp(-wrap.getBoundingClientRect().top / range()), T = END(), goal = calm.matches ? (got ? (p < .5 ? 0 : 1) : p < .34 ? 0 : p < .67 ? 1 : T) : p * T; cur += (goal - cur) * (calm.matches ? 1 : 1 - Math.exp(-dt / 95)); if (Math.abs(goal - cur) < .0002) cur = goal;
   const f = finish.getBoundingClientRect().top, inTool = clamp((h - f) / h);
   const on = [band(cur, -2, -1, .045, .09), band(cur, -2, -1, .045, .09), band(cur, .315, .35, .452, .478), band(cur, .56, .59, .675, .705), got ? band(cur, .82, .845, 2, 3) * (1 - clamp(inTool * 3.2)) : band(cur, .82, .845, .915, .93), got ? 0 : band(cur, .942, .956, 1.035, 1.055), got ? 0 : band(cur, 1.19, 1.215, 2, 3) * (1 - clamp(inTool * 3.2))];
@@ -91,7 +92,7 @@ function layout(now) {
     else { // phones: the shirt stands in whatever space the words leave free
       S.cover = 0;
       const vh = clamp(panel.getBoundingClientRect().top, h * .34, h), top = stage.getBoundingClientRect().top; S.rect = { x: 0, y: 0, w, h: vh }; S.tool = clamp((1 - vh / h) / .5);
-      if (S.view === 'front') S.box = [0, 1, 12 / vh, 1 - 70 / vh]; else if (cur < .2) { if (cur < .02 || !hero) hero = ($(got ? '#got' : '#hello').getBoundingClientRect().top - top - h * .018) / h; S.box = [0, 1, ($('.mark').offsetHeight + 34) / h, hero]; }
+      if (S.view === 'front') S.box = [0, 1, 12 / vh, 1 - 70 / vh]; else if (cur < .2) { if (cur < .02 || !hero || lost) hero = ($(got ? '#got' : '#hello').getBoundingClientRect().top - top - h * .018) / h; S.box = [0, 1, lid() / h, hero]; }
     }
     if (wide.matches) S.box = null;
   } else { root.classList.toggle('look', view === 'mine' && (inTool > .02 || cur > .72 && cur < 1.12)); root.classList.toggle('back', inTool < .02 && cur >= 1.12); root.classList.toggle('tool', inTool > .5); }
@@ -122,7 +123,7 @@ requestAnimationFrame(frame);
 (async () => {
   try {
     await Promise.all([document.fonts.load('700 60px "Grenze Gotisch"', 'God Knows'), document.fonts.load('800 60px Franklin', 'Turn')]).catch(() => { });
-    const { createScene } = await import('./scene.js?v=6e46b742'); scene = await createScene($('#gl'), { letter }); if (!scene) throw 0; scene.S.breathe = !calm.matches; if (got) scene.write(got); else if (line.value) typed(); window.__scene = scene;
+    const { createScene } = await import('./scene.js?v=bac1e960'); scene = await createScene($('#gl'), { letter }); if (!scene) throw 0; scene.S.breathe = !calm.matches; if (got) scene.write(got); else if (line.value) typed(); window.__scene = scene;
     layout(performance.now()); scene.render(performance.now()); root.classList.add('live');
     $('#gl').addEventListener('webglcontextlost', e => { e.preventDefault(); still(); });
   } catch (e) { still(e); }
