@@ -44,14 +44,17 @@ button,input,textarea{font:inherit;color:inherit}
   .got #stage{--h1:clamp(2.2rem,9.4vw,3.6rem);--base:calc(var(--vh)*.937 - 1.92*var(--h1) - 138px)}
   .still{inset:auto;left:50%;width:var(--W);height:calc(var(--W)*1.84);top:calc(var(--base) - 1.29*var(--W));margin-left:calc(var(--W)*-.5)}
   .still.mine{--W:max(145vw,calc(var(--vh)*.627));--base:calc(var(--vh)*.645);height:calc(var(--W)*1.6667);top:calc(var(--base) - 1.03*var(--W))}
+  .still.back{left:0;top:0;width:100%;height:100%;margin:0}.still.back img{object-position:50% 56%}
   .flat.tool .still.front{--W:calc((var(--vh)*.46 - 84px)/.679);--base:calc(var(--vh)*.46 - 70px)}
   .flat.tool .still.mine{--W:133vw;--base:calc(var(--vh)*.182)}
 }
 #gl{opacity:0;transition:opacity .7s}
 .live #gl{opacity:1}
-.still.mine{opacity:0;transition:opacity .4s}
+.got #story{height:calc(var(--vh)*6.8)}
+.still.mine,.still.back{opacity:0;transition:opacity .4s}
+.flat.back .still.back{opacity:1}
 .flat.look .still.mine{opacity:1}
-#story{height:calc(var(--vh)*6.8);margin-top:calc(var(--vh)*-1);position:relative;pointer-events:none}
+#story{height:calc(var(--vh)*8.65);margin-top:calc(var(--vh)*-1);position:relative;pointer-events:none}
 .caps{position:absolute;inset:0;pointer-events:none}
 .cap{position:absolute;left:var(--pad);right:var(--pad);opacity:0;visibility:hidden}
 .cap.on,.c0 h1{visibility:visible}
@@ -64,11 +67,12 @@ button,input,textarea{font:inherit;color:inherit}
 #got .phone{font-size:clamp(.9375rem,4.35vw,1.125rem)}
 .c0 .desk{display:none}
 .c0 .fine{font-size:.875rem;font-weight:400;color:#33302c}
-.c1,.c2,.c3,.c4{font-weight:800;letter-spacing:-.032em;line-height:1;font-size:clamp(2rem,8.6vw,3.2rem);text-wrap:balance}
+.c1,.c2,.c3,.c4,.c5{font-weight:800;letter-spacing:-.032em;line-height:1;font-size:clamp(2rem,8.6vw,3.2rem);text-wrap:balance}
 .c1{color:#fff;bottom:12%;mix-blend-mode:difference}
 .c2{bottom:calc(4.2% + env(safe-area-inset-bottom))}
 .c3{top:calc(7% + env(safe-area-inset-top))}
 .c4{top:calc(7% + env(safe-area-inset-top))}
+.c5{bottom:calc(4.2% + env(safe-area-inset-bottom))}
 
 /* ---- finish the sentence */
 #finish{position:relative;z-index:2;pointer-events:none}
@@ -102,7 +106,7 @@ html:not(.flat) .theirs{position:absolute;width:1px;height:1px;overflow:hidden;c
 .flat #mine .theirs{font-family:"Grenze Gotisch",serif;font-weight:700;font-size:clamp(1.6rem,6.6vw,2.4rem);line-height:1}
 /* without 3D the line is laid on the still picture, just past the printed words */
 .print{display:none}
-.flat .print{display:block;position:absolute;left:50.3%;top:42.9%;width:22.5%;margin:0;text-align:center;font:700 calc(var(--W)*.029)/1.02 "Grenze Gotisch",serif;color:#e9e7e2;transform:translate(-50%,-100%) rotate(180deg);text-wrap:balance}
+.flat .print{display:block;position:absolute;left:50.3%;top:42.9%;width:22.5%;margin:0;text-align:center;font-family:"Grenze Gotisch",serif;font-weight:700;line-height:1.02;font-size:calc(var(--W)*.029);color:#e9e7e2;transform:translate(-50%,-100%) rotate(180deg);text-wrap:balance}
 .flat .mine .print{left:49.6%;top:65.6%;width:49.5%;font-size:calc(var(--W)*.058);transform:translate(-50%,0)}
 @media(min-width:900px),(min-width:640px) and (min-aspect-ratio:3/2){
   .flat .print{left:67%;top:47.4%;width:26vh;font-size:3vh}
@@ -111,7 +115,8 @@ html:not(.flat) .theirs{position:absolute;width:1px;height:1px;overflow:hidden;c
 
 /* ---- the red letters */
 #red{position:relative;z-index:3;background:#fff;padding:clamp(110px,24vh,240px) var(--pad);display:grid;gap:44px}
-#red blockquote{font-family:"Grenze Gotisch",serif;font-weight:700;color:var(--red);font-size:clamp(3.3rem,15.4vw,9.4rem);line-height:.86;letter-spacing:-.012em;max-width:9.6em;text-wrap:balance}
+#red blockquote{font-family:"Grenze Gotisch",serif;font-weight:700;color:var(--red);font-size:clamp(3rem,min(13.6vw,calc(var(--vh)*.17)),8.6rem);line-height:.88;letter-spacing:-.012em;max-width:10.4em}
+blockquote p{text-wrap:balance}
 .by{max-width:27em;display:grid;gap:10px}
 cite{font-style:normal;font-weight:650}
 
@@ -148,10 +153,10 @@ cite{font-style:normal;font-weight:650}
 
 /* ---- the world, turned over */
 #world{position:relative;z-index:3;background:#000;color:#fff;height:calc(var(--vh)*2.6)}
-.pin{position:sticky;top:0;height:var(--vh);overflow:hidden;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:calc(var(--vh)*.036);padding:calc(var(--vh)*.035) var(--pad)}
-#poster{width:min(72vw,calc(var(--vh)*.40));height:auto;transform:rotate(180deg);will-change:transform}
-.say{max-width:24em;align-self:stretch}
-.say blockquote{font-family:"Grenze Gotisch",serif;font-weight:700;font-size:clamp(2.05rem,8.9vw,4.6rem);line-height:.92;text-wrap:balance}
+.pin{position:sticky;top:0;height:var(--vh);overflow:hidden;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:calc(var(--vh)*.046);padding:calc(var(--vh)*.03) var(--pad)}
+#poster{width:min(70vw,calc(var(--vh)*.365));height:auto;transform:rotate(180deg);will-change:transform}
+.say{max-width:24em;align-self:stretch;position:relative;z-index:1}
+.say blockquote{font-family:"Grenze Gotisch",serif;font-weight:700;font-size:clamp(1.55rem,min(7vw,calc(var(--vh)*.034)),2.6rem);line-height:.98}
 .say p+p,.say>p{margin-top:14px;color:#c9c5be}
 
 /* ---- opening */
@@ -177,15 +182,16 @@ dialog p{margin-top:8px}
 dialog img{width:min(64vw,250px);height:auto;margin:18px auto;-webkit-touch-callout:default}
 dialog .go{margin-top:0}
 
-@media(min-width:600px) and (max-width:899px) and (max-aspect-ratio:3/2){.it{width:42vw}.it.wide{width:56vw}.line{grid-template-columns:1fr auto}#join input{min-width:0}.say{max-width:none}.say blockquote{font-size:3.4rem}#poster{width:min(58vw,calc(var(--vh)*.40))}}
+@media(min-width:600px) and (max-width:899px) and (max-aspect-ratio:3/2){.it{width:42vw}.it.wide{width:56vw}.line{grid-template-columns:1fr auto}#join input{min-width:0}.say{max-width:none}.say blockquote{font-size:2.5rem}#poster{width:min(58vw,calc(var(--vh)*.40))}}
 @media(min-width:900px),(min-width:640px) and (min-aspect-ratio:3/2){
   .c0{bottom:calc(var(--vh)*.075);right:auto;max-width:47vw}
   .c0 h1{font-size:clamp(3.4rem,6.5vw,7.6rem)}
   #got{max-width:44vw}#got h1{font-size:clamp(3rem,5vw,5.8rem)}
   .c0 p{font-size:1.25rem;margin-top:18px}.c0 .cue{margin-top:8px}
-  .c1,.c2,.c3{font-size:clamp(2.8rem,4.6vw,5.4rem);max-width:12em}
+  .c1,.c2,.c3,.c5{font-size:clamp(2.8rem,4.6vw,5.4rem);max-width:12em}
   .c1{bottom:9%}.c2{bottom:9%}
-  .c3,.c4{top:auto;bottom:9%;right:auto;font-size:clamp(2.2rem,3.9vw,4.7rem);max-width:min(7.6em,32vw)}
+  .c3,.c4,.c5{top:auto;bottom:9%;right:auto;font-size:clamp(2.2rem,3.9vw,4.7rem);max-width:min(7.6em,32vw)}
+  .c4{max-width:6.4em}   /* three short lines, clear of the sleeve */
   #finish::before{display:none}
   .panel{width:42vw;max-width:640px;min-height:var(--vh);padding:clamp(40px,9vh,110px) clamp(34px,3.6vw,64px) 48px var(--pad);display:flex;flex-direction:column;justify-content:center}
   .panel h2{font-size:clamp(2.6rem,3.9vw,4.4rem)}
@@ -205,9 +211,9 @@ dialog .go{margin-top:0}
   #ends ul{padding-top:calc(var(--vh)*.40)}
   #ends li{font-size:clamp(4rem,7.6vw,8.6rem);padding:.09em 0}
   #ends li span{font-size:1rem;padding:10px 0 26px}
-  .pin{flex-direction:row;justify-content:center;gap:9vw}
+  .pin{flex-direction:row;justify-content:center;gap:calc(var(--vh)*.19 + 28px)}   /* room for the poster's corners as it turns */
   #poster{width:auto;height:calc(var(--vh)*.70)}
-  .say{align-self:center;max-width:36vw}
+  .say{align-self:center;max-width:min(38vw,760px)}.say blockquote{font-size:clamp(1.9rem,min(3.1vw,calc(var(--vh)*.054)),3.9rem)}
   #open{grid-template-columns:7fr 5fr;gap:7vw;align-items:end}
   .line{grid-template-columns:1fr auto}
   .why{padding-bottom:4px}
@@ -217,13 +223,13 @@ dialog .go{margin-top:0}
 @media(hover:hover) and (pointer:fine){.c0 .desk{display:block}.c0 .phone{display:none}}
 @media(min-width:900px) and (max-height:860px){.ideas button:nth-child(n+6){display:none}}
 @media(min-width:640px) and (max-height:560px){   /* a phone held sideways */
-  .c0 h1,#got h1{font-size:clamp(2rem,5.6vw,3.2rem)}.c0 p{font-size:1.0625rem;margin-top:8px}.c1,.c2,.c3,.c4{font-size:1.75rem}
+  .c0 h1,#got h1{font-size:clamp(2rem,5.6vw,3.2rem)}.c0 p{font-size:1.0625rem;margin-top:8px}.c1,.c2,.c3,.c4,.c5{font-size:1.75rem}
   .mark svg{width:104px}.panel{padding-block:26px}.panel h2{font-size:2rem}.swap{top:calc(100% - 60px)}.ideas button:nth-child(n+4){display:none}
-  .stem svg{max-width:300px}#ends li{font-size:3.6rem}.say blockquote{font-size:2rem}
+  .stem svg{max-width:300px}#ends li{font-size:3.6rem}.say blockquote{font-size:1.5rem}
 }
 @media(prefers-reduced-motion:reduce){
   *{transition:none!important}
-  #story{height:calc(var(--vh)*2.2)}
+  #story{height:calc(var(--vh)*3.1)}.got #story{height:calc(var(--vh)*2.2)}
   #world{height:auto}.pin{position:static;height:auto;min-height:var(--vh)}#poster{transform:none}
 }
 html:not(.js) #story,html:not(.js) #finish{display:none}
