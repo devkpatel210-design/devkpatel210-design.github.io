@@ -1,6 +1,6 @@
 /* The home page wall: close enough to touch at first, then the whole setup from across the room. */
-import { createWall } from './wall.js?fbc6dc5';
-import { mine, pick, onChange, copy } from './site.js?fbc6dc5';
+import { createWall } from './wall.js?c0e987b';
+import { mine, pick, onChange, copy } from './site.js?c0e987b';
 
 const $ = (q) => document.querySelector(q), root = document.body.dataset.root;
 const show = $('#show'), stage = $('#stage'), canvas = $('#wall'), bar = $('#bar'), house = $('#house');
@@ -74,7 +74,7 @@ async function start() {
   const step = (time) => {
     going = 0; const dt = Math.min(.1, last ? (time - last) / 1000 : .016), gap = time - last; last = time;
     if (gap > 5 && gap < 900 && time > ready + 1200) {
-      if (gap > 34) { slow += gap > 80 ? 3 : 1; quick = 0; } else { slow = Math.max(0, slow - .5); quick++; }
+      if (gap > 42) { slow += gap > 80 ? 3 : 1; quick = 0; } else { slow = Math.max(0, slow - .5); quick++; }
       if (slow > 5 && q > .36) { q *= gap > 80 ? .6 : .78; slow = 0; } else if (quick > 50 && q < 1) { q = Math.min(1, q * 1.3); quick = 0; }
     }
     const on = lights(), to = { x: aim.x, y: aim.y, house: +on, bulb: on ? 0 : 1, up: on ? 0 : 1 }; let left = 0;
