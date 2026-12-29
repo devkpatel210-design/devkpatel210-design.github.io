@@ -10,7 +10,7 @@ const COLORS = {
   white:    ['#a39a8b', '#f0eae0', '#ffffff', '#96897a', '#e9e0d3', '#fffdf8'],
   pink:     ['#94565a', '#f6dad4', '#fffaf6', '#741c35', '#e58a9c', '#ffd3d3'],
   lavender: ['#6b5688', '#dccbe9', '#fcf7fd', '#34265c', '#8a70b6', '#cdbce6'],
-  red:      ['#2b0208', '#a11222', '#ee6a6c', '#1a0104', '#7a0512', '#cf2a35'],
+  red:      ['#260207', '#96101f', '#d5444a', '#170103', '#6c0410', '#b51c29'],
 };
 const UPLIGHT = { white: '#ffd9a8', pink: '#ff9fb0', lavender: '#b79bff', red: '#ff5a48' };
 

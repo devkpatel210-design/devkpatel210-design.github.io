@@ -1,6 +1,6 @@
 /* The home page wall: close enough to touch at first, then the whole setup from across the room. */
-import { createWall } from './wall.js?6b3214f';
-import { mine, pick, onChange, copy } from './site.js?6b3214f';
+import { createWall } from './wall.js?fbc6dc5';
+import { mine, pick, onChange, copy } from './site.js?fbc6dc5';
 
 const $ = (q) => document.querySelector(q), root = document.body.dataset.root;
 const show = $('#show'), stage = $('#stage'), canvas = $('#wall'), bar = $('#bar'), house = $('#house');
@@ -53,10 +53,12 @@ async function start() {
   };
 
   const cap = $('.cap'), tag = Object.fromEntries([...document.querySelectorAll('.tags span')].map(e => [e.dataset.at, e]));
+  let capAt = 0, capX = 0;                                // where the heading's words really end
   const tags = (vw, vh, ppf) => {
+    if (capAt != vw) { const r = document.createRange(); r.selectNodeContents(cap.firstChild); capX = Math.max(...[...r.getClientRects()].map(x => x.right)); capAt = vw; }
     const put = (id, x, y, end, after = 0) => {
       const e = tag[id], X = vw / 2 + (x - s.view[0]) * ppf, Y = vh / 2 - (y - s.view[1]) * ppf; e.hidden = false;
-      const w = e.offsetWidth; e.hidden = X < 8 || X < after || X + w > vw - 4 || Y < 10 || (Y < cap.offsetTop + cap.offsetHeight && X < cap.offsetLeft + cap.offsetWidth) || (y - end) * ppf < 36;       // only where there is room for it
+      const w = e.offsetWidth; e.hidden = X < 8 || X < after || X + w > vw - 4 || Y < 10 || (Y < cap.offsetTop + cap.offsetHeight && X < capX + 16) || (y - end) * ppf < 36;       // only where there is room for it
       e.style.transform = `translate(${X.toFixed(1)}px, ${Y.toFixed(1)}px)`; e.style.setProperty('--drop', Math.max(0, (y - end) * ppf - e.offsetHeight - 10) + 'px'); return e.hidden ? after : X + w + 16;
     };
     put('arch', 5.4, 9.7, 8.05, put('name', 1, 9.7, NAME + .5, put('wall', -3.9, 9.7, 8.1))); put('lights', s.lx - (s.span || 6) / 2 + .15, 5.5, 4.05);
