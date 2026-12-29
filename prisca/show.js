@@ -1,6 +1,6 @@
 /* The home page wall: close enough to touch at first, then the whole setup from across the room. */
-import { createWall } from './wall.js?fbb8e81';
-import { mine, pick, onChange, copy } from './site.js?fbb8e81';
+import { createWall } from './wall.js?b8073eb';
+import { mine, pick, onChange, copy } from './site.js?b8073eb';
 
 const $ = (q) => document.querySelector(q), root = document.body.dataset.root;
 const show = $('#show'), stage = $('#stage'), canvas = $('#wall'), bar = $('#bar'), house = $('#house');
@@ -65,11 +65,14 @@ async function start() {
 
   // if the picture can't keep up while it moves, draw fewer pixels, then one sharp frame when it stops
   const dense = () => { const k = Math.min(devicePixelRatio || 1, small.matches ? 2 : 1.75), n = canvas.clientWidth * canvas.clientHeight * k * k, most = small.matches ? 1.5e6 : 3e6; return n > most ? k * Math.sqrt(most / n) : k; };
-  let q = 1, slow = 0, rest_ = 0; const sharp = () => { wall.size(dense()); wall.draw(); };
+  let q = 1, slow = 0, quick = 0, ready = Infinity, rest_ = 0; const sharp = () => { wall.size(dense()); wall.draw(); };
 
   const step = (time) => {
     going = 0; const dt = Math.min(.1, last ? (time - last) / 1000 : .016), gap = time - last; last = time;
-    if (gap > 5 && gap < 900) { slow = gap > 34 ? slow + (gap > 80 ? 3 : 1) : Math.max(0, slow - .5); if (slow > 5 && q > .36) { q *= gap > 80 ? .6 : .78; slow = 0; } }
+    if (gap > 5 && gap < 900 && time > ready + 1200) {
+      if (gap > 34) { slow += gap > 80 ? 3 : 1; quick = 0; } else { slow = Math.max(0, slow - .5); quick++; }
+      if (slow > 5 && q > .36) { q *= gap > 80 ? .6 : .78; slow = 0; } else if (quick > 50 && q < 1) { q = Math.min(1, q * 1.3); quick = 0; }
+    }
     const on = lights(), to = { x: aim.x, y: aim.y, house: +on, bulb: on ? 0 : 1, up: on ? 0 : 1 }; let left = 0;
     for (const n in to) { const k = still.matches ? 1 : 1 - Math.exp(-dt / ({ house: .42, up: .5, bulb: .16 }[n] ?? .26)), d = to[n] - now[n]; now[n] = Math.abs(d) < .003 ? to[n] : now[n] + d * k; left += Math.abs(to[n] - now[n]); }
     if (swapping) { const t = clamp((time - swapping) / (still.matches ? 1 : 1700)); s.swap = 1 - (1 - t) ** 1.7; if (t >= 1) { swapping = 0; s.a = s.b; } else left = 1; }
@@ -105,7 +108,7 @@ async function start() {
   const couch = () => seat ??= wall.seat().then(go);      // it only fits on wider screens
 
   await Promise.all([wall.near(), wall.wood(), document.fonts.load('80px "Great Vibes"')]);
-  wall.name(name); label(); s.sign = 1; scroll(); wall.size(dense()); place(); wall.draw(); stage.classList.add('on'); document.documentElement.dataset.wall = 'on';
+  wall.name(name); label(); s.sign = 1; scroll(); wall.size(dense()); place(); wall.draw(); stage.classList.add('on'); document.documentElement.dataset.wall = 'on'; ready = performance.now();
   setTimeout(rest, 900);
   // first visit: the roses turn pink on their own, once, so people see that they can
   if (!mine.color) setTimeout(() => { if (!mine.chose) { dye('pink'); pick({ color: 'pink' }, 'wall'); } }, still.matches ? 0 : 1500);
