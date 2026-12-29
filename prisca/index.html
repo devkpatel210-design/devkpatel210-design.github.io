@@ -25,7 +25,7 @@
 <link rel="preload" href="./fonts/ibarra.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="./fonts/alegreya.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" type="image/avif" href="./img/first-l.avif" media="(min-width: 781px)" fetchpriority="high"><link rel="preload" as="image" type="image/avif" href="./img/first-s.avif" media="(max-width: 780px)" fetchpriority="high">
-<link rel="stylesheet" href="./site.css?b8073eb">
+<link rel="stylesheet" href="./site.css?6b3214f">
 <script>try{var c=JSON.parse(localStorage.prisca||'{}').color;if(c)document.documentElement.dataset.color=c}catch(e){}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LocalBusiness","@id":"https://devkpatel210-design.github.io/prisca/#business","name":"Prisca’s Events & Decorations","url":"https://devkpatel210-design.github.io/prisca/","telephone":"+19492044820","image":["https://devkpatel210-design.github.io/prisca/img/share-en.jpg"],"priceRange":"$$","address":{"@type":"PostalAddress","addressLocality":"Corona","addressRegion":"CA","postalCode":"92880","addressCountry":"US"},"areaServed":[{"@type":"City","name":"Corona"},{"@type":"City","name":"Eastvale"},{"@type":"City","name":"Norco"},{"@type":"City","name":"Riverside"},{"@type":"City","name":"Orange"},{"@type":"City","name":"Los Angeles"},{"@type":"AdministrativeArea","name":"Southern California"}],"openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"09:00","closes":"19:00"},"sameAs":["https://www.instagram.com/priscaseventsdecorations/","https://www.facebook.com/p/Priscas-Events-Decorations-100028871486872/","https://www.yelp.com/biz/prisca-s-events-and-decorations-corona"],"knowsLanguage":["en","es"]},{"@type":"WebSite","@id":"https://devkpatel210-design.github.io/prisca/#website","url":"https://devkpatel210-design.github.io/prisca/","name":"Prisca’s Events & Decorations","inLanguage":["en","es"],"publisher":{"@id":"https://devkpatel210-design.github.io/prisca/#business"}},{"@type":"WebPage","@id":"https://devkpatel210-design.github.io/prisca/","url":"https://devkpatel210-design.github.io/prisca/","name":"Flower Walls & Event Decor in Corona, CA | Prisca’s Events","description":"Flower walls, floral arches and lighted marquee letters for weddings, quinceañeras and parties in Southern California. 2027 packages from $3,690.","inLanguage":"en"}]}</script>
 </head>
@@ -81,10 +81,11 @@
 </section>
 <script>
 function closeUp() {
-  const s = document.getElementById('show'), g = document.getElementById('stage'), m = matchMedia('(max-width: 780px)').matches, i = s.querySelector('.still img');
-  const top = s.getBoundingClientRect().top + scrollY, w = g.clientWidth, h = g.clientHeight, n = m ? w / 3.4 : Math.max(w / 7.2, h / 4);
-  const y = 5.65 - (top + s.querySelector('.lead').offsetHeight) / 2 / n, [W, a, b] = m ? [3.4, 2.35, 8.25] : [7.2, 2.4, 7.5];
-  s.style.setProperty('--top', top + 'px');
+  const s = document.getElementById('show'), g = document.getElementById('stage'), d = s.querySelector('.lead'), i = s.querySelector('.still img'), m = matchMedia('(max-width: 780px)').matches;
+  s.style.setProperty('--top', s.getBoundingClientRect().top + scrollY + 'px');
+  const w = g.clientWidth, h = g.clientHeight, n = m ? w / 3.4 : Math.max(w / 7.2, h / 4);
+  const seen = d.offsetTop - (s.classList.contains('tall') ? d.offsetHeight : 0);   // how much wall shows above the white panel
+  const y = 5.65 - (h - seen) / 2 / n, [W, a, b] = m ? [3.4, 2.35, 8.25] : [7.2, 2.4, 7.5];
   i.style.cssText = `width:${W * n}px;height:${(b - a) * n}px;left:${(w - W * n) / 2}px;top:${h / 2 - (b - y) * n}px`;
   return [n, y];
 }
@@ -114,7 +115,7 @@ closeUp();
   <div class="set">
     <article id="weddings">
       <picture style="--tone:#b9bdac"><source type="image/avif" srcset="./img/photos/white-flower-arches-over-aisle-480.avif 480w, ./img/photos/white-flower-arches-over-aisle-800.avif 800w, ./img/photos/white-flower-arches-over-aisle-1344.avif 1344w" sizes="(max-width: 780px) 100vw, 58vw"><img src="./img/photos/white-flower-arches-over-aisle-800.webp" srcset="./img/photos/white-flower-arches-over-aisle-480.webp 480w, ./img/photos/white-flower-arches-over-aisle-800.webp 800w, ./img/photos/white-flower-arches-over-aisle-1344.webp 1344w" sizes="(max-width: 780px) 100vw, 58vw" width="1344" height="896" alt="White flower arches over a wedding aisle with gold chairs" loading=lazy decoding=async></picture>
-      <div><h3>Weddings</h3><p>An arch for the vows, a wall for the photos and flowers down the tables. The all-white package also comes with a guestbook that records your guests’ voices.</p></div>
+      <div><h3>Weddings</h3><p>An arch for the vows, a wall for the photos and flowers down the tables. The wedding package also comes with a guestbook that records your guests’ voices.</p></div>
     </article>
     <article id="quinceaneras">
       <picture style="--tone:#b7ada9"><source type="image/avif" srcset="./img/photos/lavender-roses-gold-candle-stands-480.avif 480w, ./img/photos/lavender-roses-gold-candle-stands-800.avif 800w, ./img/photos/lavender-roses-gold-candle-stands-980.avif 980w" sizes="(max-width: 780px) 100vw, 34vw"><img src="./img/photos/lavender-roses-gold-candle-stands-800.webp" srcset="./img/photos/lavender-roses-gold-candle-stands-480.webp 480w, ./img/photos/lavender-roses-gold-candle-stands-800.webp 800w, ./img/photos/lavender-roses-gold-candle-stands-980.webp 980w" sizes="(max-width: 780px) 100vw, 34vw" width="980" height="1225" alt="Lavender roses on a white panel beside gold candle stands and a velvet chair" loading=lazy decoding=async></picture>
@@ -197,7 +198,7 @@ closeUp();
   <ul><li>10 to 15 photos of your own setups. The photos here are licensed stock photos, and the moving flower wall, room and letters are digital.</li><li>Your logo file. The name at the top is plain type for now.</li><li>How you and your son want to be introduced.</li><li>Your deposit and cancellation terms, and how far you travel.</li><li>Links to any press you’d like shown, and reviews you have permission to use.</li></ul>
   <button type="button" class="btn">Close</button>
 </div></dialog>
-<script type="module" src="./site.js?b8073eb"></script>
-<script type="module" src="./show.js?b8073eb"></script>
+<script type="module" src="./site.js?6b3214f"></script>
+<script type="module" src="./show.js?6b3214f"></script>
 </body>
 </html>

@@ -72,7 +72,7 @@ button { cursor: pointer }
 .show:not(.tall) .stage { position: absolute; inset: 0; height: auto }
 .show:not(.tall) .lead { top: auto; bottom: 0; transform: none }
 .show:not(.tall) :is(.bar, .cap, .tags) { display: none }
-.stage { position: sticky; top: 0; height: 100svh; overflow: hidden }
+.stage { position: sticky; top: 0; height: 100svh; height: 100dvh; overflow: hidden }
 .stage .still, .stage canvas { position: absolute; inset: 0; width: 100%; height: 100% }
 .stage .still img { position: absolute; width: 100%; height: 100%; max-width: none; object-fit: cover }
 .stage canvas { opacity: 0; transition: opacity .9s; touch-action: pan-y }

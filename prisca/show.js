@@ -1,6 +1,6 @@
 /* The home page wall: close enough to touch at first, then the whole setup from across the room. */
-import { createWall } from './wall.js?b8073eb';
-import { mine, pick, onChange, copy } from './site.js?b8073eb';
+import { createWall } from './wall.js?6b3214f';
+import { mine, pick, onChange, copy } from './site.js?6b3214f';
 
 const $ = (q) => document.querySelector(q), root = document.body.dataset.root;
 const show = $('#show'), stage = $('#stage'), canvas = $('#wall'), bar = $('#bar'), house = $('#house');
@@ -9,7 +9,8 @@ const TABLE = {"&":[438,605,-0.403,2.847],"0":[405,605,-0.376,2.625],"1":[284,60
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mix = (a, b, t) => a + (b - a) * t, ease = (t) => t * t * (3 - 2 * t);
 const NAME = 5.65;                                        // how high the name hangs, in feet
 
-addEventListener('resize', closeUp);                      // set in the page itself, so the photo and the wall line up
+let fit = closeUp(), fitH = -1;                           // set in the page itself, so the photo and the wall line up
+addEventListener('resize', () => { fitH = -1; closeUp(); }); document.fonts.ready.then(() => fitH = -1);
 
 let name = mine.name ?? 'Valentina', letters = (mine.letters ?? 'XV').slice(0, 4), color = mine.color || 'white';
 for (const i of ['#t-name', '#b-name']) $(i).value = name; $('#b-letters').value = letters;
@@ -34,7 +35,8 @@ async function start() {
 
   const place = () => {
     const vw = canvas.clientWidth, vh = canvas.clientHeight, phone = vw < vh * .95, t = still.matches ? +(p > .3) : ease(clamp((p - .02) / .58));
-    const barH = bar.offsetHeight, open = vh - barH, [near, y0] = closeUp();
+    if (vh != fitH) { fit = closeUp(); fitH = vh; }          // phones grow the window when their address bar slides away
+    const barH = bar.offsetHeight, open = vh - barH, [near, y0] = fit;
     const far = phone ? Math.min(vw / 10, open / 12.6) : Math.min(vw / 26.6, Math.max(open / 13, Math.min(vw / 28, open / 9.6)));
     const ppf = Math.exp(mix(Math.log(near), Math.log(far), t)), k = (1 / ppf - 1 / near) / (1 / far - 1 / near);   // k follows the widening view, so nothing swims
     const y1 = (phone ? 4.55 : 4.75 - Math.max(0, 13 - open / far) * .1) - barH / 2 / far, x1 = phone ? 0 : .95;
